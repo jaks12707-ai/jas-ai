@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FARHOD GLOBAL | Kiyim do'koni, Nurafshon</title>
+<meta name="description" content="FARHOD GLOBAL: Nurafshon shahridagi kiyim do'koni. Erkaklar, ayollar va bolalar kiyimlari, oyoq kiyim va aksessuarlar. Narxlar va buyurtma saytda. Tel: +998 90 991 22 37.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uz_UZ">
+<meta property="og:title" content="FARHOD GLOBAL | Kiyim do'koni, Nurafshon">
+<meta property="og:description" content="Erkaklar, ayollar va bolalar kiyimlari. Nurafshon, Toshkent viloyati. Tel: +998 90 991 22 37.">
+<meta name="theme-color" content="#6A2BFF">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="color-scheme" content="light dark">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ClothingStore","name":"FARHOD GLOBAL","telephone":"+998909912237",
+"address":{"@type":"PostalAddress","addressLocality":"Nurafshon","addressRegion":"Toshkent viloyati","addressCountry":"UZ"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap">
+<style>
+[hidden]{display:none!important}
+body{margin:0}
+img{max-width:100%}
+:root{color-scheme:light}
+
+/* Layout: sticky violet-accented header, category chips, 2-up product grid on phones,
+   bottom sheets for product detail, cart and the owner's product form. */
+:root{
+  --bg:#F4F2F9; --surface:#FFFFFF; --surface-2:#EEEAF6; --fg:#1A1530; --muted:#6A6382;
+  --line:#E3DDF0; --accent:#6A2BFF; --on-accent:#FFFFFF; --accent-soft:#ECE4FF;
+  --sale:#D6124A; --on-sale:#FFFFFF; --ok:#0E8A4B; --scrim:rgba(20,12,40,.5); --ph-l:90%; --ph-s:55%;
+  --font-body:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-display:"Unbounded","Onest",system-ui,sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#100D1A; --surface:#1A1626; --surface-2:#251F36; --fg:#F2EFFA; --muted:#A59DBD;
+    --line:#302944; --accent:#B093FF; --on-accent:#160A33; --accent-soft:#2B2150;
+    --sale:#FF5C88; --on-sale:#2A0614; --ok:#46D08A; --scrim:rgba(0,0,0,.6); --ph-l:26%;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#100D1A; --surface:#1A1626; --surface-2:#251F36; --fg:#F2EFFA; --muted:#A59DBD;
+  --line:#302944; --accent:#B093FF; --on-accent:#160A33; --accent-soft:#2B2150;
+  --sale:#FF5C88; --on-sale:#2A0614; --ok:#46D08A; --scrim:rgba(0,0,0,.6); --ph-l:26%;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 32px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1100px;margin-inline:auto}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--surface);
+  margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px))) calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));
+  border-bottom:1px solid var(--line)}
+.top-in{max-width:1100px;margin-inline:auto;display:grid;grid-template-columns:1fr auto;grid-template-areas:"logo cart" "search search";gap:10px 12px;align-items:center}
+.logo{grid-area:logo;font-family:var(--font-display);font-weight:700;font-size:18px;letter-spacing:-.01em;color:var(--accent);margin:0}
+.search{grid-area:search;position:relative;display:block}
+.search svg{position:absolute;left:12px;top:50%;translate:0 -50%;color:var(--muted);pointer-events:none}
+.search input{width:100%;height:42px;border:1px solid var(--line);background:var(--surface-2);border-radius:12px;padding:0 14px 0 40px;outline-offset:0}
+.search input::placeholder{color:var(--muted)}
+.cart-btn{grid-area:cart;position:relative;height:42px;min-width:42px;display:flex;align-items:center;gap:8px;padding:0 14px;border:0;border-radius:12px;background:var(--accent);color:var(--on-accent);font-weight:600}
+.cart-btn .n{min-width:20px;height:20px;border-radius:10px;background:var(--on-accent);color:var(--accent);font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 5px;font-variant-numeric:tabular-nums}
+.cart-btn .n[hidden]{display:none!important}
+@media (min-width:700px){
+  .top-in{grid-template-columns:auto 1fr auto;grid-template-areas:"logo search cart";gap:20px}
+  .logo{font-size:20px}
+}
+
+/* toolbar */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:var(--surface);font-weight:500;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.admin-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-top:14px;padding:12px 14px;border-radius:var(--r);background:var(--accent-soft)}
+.admin-bar p{margin:0;min-width:0;flex:1 1 200px;font-size:14px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 10px;color:var(--muted);font-size:13px}
+.meta h2{margin:0;font-size:18px;color:var(--fg);font-weight:700}
+
+/* buttons */
+.btn{height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.danger{color:var(--sale);border-color:var(--sale)}
+.btn.danger.armed{background:var(--sale);color:var(--on-sale)}
+.btn.wide{width:100%}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+@media (min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.hit{position:relative;display:block;width:100%;padding:0;border:0;background:none;text-align:left}
+.ph{aspect-ratio:3/4;width:100%;display:grid;place-items:center;overflow:hidden;background:hsl(var(--h,260) var(--ph-s) var(--ph-l));color:var(--muted)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;left:8px;top:8px;background:var(--sale);color:var(--on-sale);font-size:12px;font-weight:700;padding:2px 8px;border-radius:8px;font-variant-numeric:tabular-nums}
+.cbody{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.prices{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+.price{font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
+.old{color:var(--muted);text-decoration:line-through;font-size:13px;font-variant-numeric:tabular-nums}
+.pname{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:14px;min-height:2.9em;overflow-wrap:anywhere}
+.add{margin-top:auto;height:38px;border:0;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+.step{margin-top:auto;height:38px;display:grid;grid-template-columns:38px 1fr 38px;align-items:center;border-radius:10px;background:var(--accent-soft);color:var(--accent)}
+.step button{height:38px;border:0;background:none;font-size:20px;font-weight:600;color:inherit}
+.step span{text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.note{grid-column:1/-1;padding:28px 12px;text-align:center;color:var(--muted)}
+.note strong{display:block;color:var(--fg);font-size:16px;margin-bottom:4px}
+
+/* sheets */
+.scrim{position:fixed;inset:0;z-index:50;background:var(--scrim);display:flex;align-items:flex-end;justify-content:center}
+.sheet{position:relative;background:var(--surface);width:100%;max-width:560px;max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;
+  border-radius:20px 20px 0 0;padding:18px max(16px,env(safe-area-inset-left,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px))}
+@media (min-width:700px){.scrim{align-items:center;padding:24px}.sheet{border-radius:20px}}
+.sheet h2{font-family:var(--font-display);font-size:18px;margin:0 40px 12px 0;line-height:1.3;overflow-wrap:anywhere}
+.x{position:absolute;right:10px;top:10px;width:40px;height:40px;border:0;border-radius:20px;background:var(--surface-2);display:grid;place-items:center;z-index:2}
+.dimg .ph{aspect-ratio:4/5;max-height:52vh;max-height:52dvh;border-radius:14px}
+.dprice{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:14px 0 6px}
+.dprice .price{font-size:24px}
+.sizes{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.sz{min-width:48px;height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:600}
+.sz[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.row{display:flex;gap:10px;margin-top:10px}
+.row>*{flex:1}
+.muted{color:var(--muted);font-size:14px;margin:0}
+
+/* cart */
+.line{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.line .ph{aspect-ratio:3/4;border-radius:10px}
+.line .info{min-width:0;display:flex;flex-direction:column;gap:4px}
+.line .nm{font-size:14px;overflow-wrap:anywhere}
+.line .ctl{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+.line .step{margin:0;width:112px;flex:none}
+.line .sum{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.rm{border:0;background:none;color:var(--muted);font-size:13px;padding:4px 0;text-decoration:underline}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.field{margin-bottom:12px}
+.field input,.field select,.field textarea{width:100%;height:44px;border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:0 12px}
+.field textarea{height:auto;min-height:120px;padding:10px 12px;font-size:13px}
+.hint{font-size:12px;color:var(--muted);margin-top:4px}
+.err{color:var(--sale);font-size:14px;min-height:1.3em;margin:4px 0 8px}
+.pick{display:flex;align-items:center;gap:14px;padding:10px;border:1px dashed var(--line);border-radius:12px;background:var(--surface-2);cursor:pointer;margin-bottom:12px}
+.pick:focus-within{outline:2px solid var(--accent)}
+.pick .ph{width:72px;flex:none;border-radius:10px}
+.pick b{display:block}
+
+.toast{position:fixed;left:50%;translate:-50% 0;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:70;background:var(--fg);color:var(--bg);
+  padding:10px 16px;border-radius:12px;font-size:14px;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+@media (prefers-reduced-motion:no-preference){
+  .sheet{animation:up .22s ease-out}
+  @keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+}
+
+.about{max-width:1100px;margin:36px auto 0;padding:18px 16px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line)}
+.about h2{font-family:var(--font-display);font-size:16px;margin:0 0 8px}
+.about p{margin:0 0 8px;color:var(--muted)}
+.about a{color:var(--accent);font-weight:600}
+.call{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <h1 class="logo">FARHOD GLOBAL</h1>
+    <label class="search">
+      <span class="vh">Kiyim qidirish</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Kiyim qidirish" autocomplete="off">
+    </label>
+    <button class="cart-btn" id="cartBtn" type="button" data-act="cart" aria-label="Savat">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 8H6"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>
+      <span>Savat</span><span class="n" id="cartCount" hidden>0</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="chips" id="chips" role="group" aria-label="Toifalar"></div>
+  <div class="meta"><h2 id="listTitle">Mahsulotlar</h2><span id="count"></span></div>
+  <div class="grid" id="grid" aria-live="polite"></div>
+</main>
+
+<section class="about">
+  <h2>FARHOD GLOBAL</h2>
+  <p>Nurafshon shahridagi kiyim do'koni. Erkaklar, ayollar va bolalar kiyimlari, oyoq kiyim va aksessuarlar.</p>
+  <p>Manzil: Toshkent viloyati, Nurafshon shahri.</p>
+  <p>Telefon: <a href="tel:+998909912237">+998 90 991 22 37</a></p>
+</section>
+
+<div class="scrim" id="s-detail" hidden>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="d-title">
+    <button class="x" type="button" data-act="close" aria-label="Yopish"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div id="d-body"></div>
+  </section>
+</div>
+
+<div class="scrim" id="s-cart" hidden>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="c-title">
+    <button class="x" type="button" data-act="close" aria-label="Yopish"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2 id="c-title">Savat</h2>
+    <div id="c-lines"></div>
+    <div id="c-foot" hidden>
+      <div class="total"><span>Jami</span><span id="c-total"></span></div>
+      <div class="field"><label class="label" for="c-name">Ismingiz</label><input id="c-name" autocomplete="name"></div>
+      <div class="field"><label class="label" for="c-phone">Telefon raqamingiz</label><input id="c-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 90 123 45 67"></div>
+      <div class="field" id="c-textwrap" hidden><label class="label" for="c-text">Buyurtma matni (belgilab nusxalang)</label><textarea id="c-text" readonly></textarea></div>
+      <button class="btn primary wide" type="button" data-act="copy">Buyurtmani nusxalash</button>
+      <p class="hint">Nusxalangan matnni +998 90 991 22 37 raqamiga Telegram yoki SMS orqali yuboring.</p>
+      <div class="row"><a class="btn call" href="tel:+998909912237">Qo'ng'iroq qilish</a><button class="btn" type="button" data-act="clear">Savatni tozalash</button></div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+/* ============ MAHSULOTLAR RO'YXATI ============
+   Mahsulot qo'shish yoki o'zgartirish uchun shu ro'yxatni tahrirlang.
+   name: nomi, price: narxi (so'm), oldPrice: eski narxi (chegirma bo'lmasa 0),
+   category: Erkaklar | Ayollar | Bolalar | Oyoq kiyim | Aksessuarlar,
+   sizes: o'lchamlar ro'yxati (kerak bo'lmasa []),
+   image: rasm fayli nomi, masalan "rasmlar/kofta1.jpg" (rasm bo'lmasa ""). */
+var PRODUCTS=[
+  {id:"p1",name:"Namuna: erkaklar ko'ylagi, paxta",price:189000,oldPrice:249000,category:"Erkaklar",sizes:["S","M","L","XL"],image:""},
+  {id:"p2",name:"Namuna: ayollar ko'ylagi, yengil",price:259000,oldPrice:0,category:"Ayollar",sizes:["XS","S","M","L"],image:""},
+  {id:"p3",name:"Namuna: bolalar futbolkasi",price:79000,oldPrice:99000,category:"Bolalar",sizes:["104","110","116","122"],image:""},
+  {id:"p4",name:"Namuna: sport krossovka",price:349000,oldPrice:0,category:"Oyoq kiyim",sizes:["38","39","40","41","42","43"],image:""},
+  {id:"p5",name:"Namuna: charm kamar",price:99000,oldPrice:0,category:"Aksessuarlar",sizes:[],image:""}
+];
+/* ============ RO'YXAT TUGADI ============ */
+
+(function(){
+  'use strict';
+  var CATS=['Erkaklar','Ayollar','Bolalar','Oyoq kiyim','Aksessuarlar'];
+  var CART_KEY='farhod-global-savat';
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  var money=function(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+" so'm"};
+  var ICON='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7a2 2 0 1 0-2-2"/><path d="M12 7v2l9 6a1.2 1.2 0 0 1-.7 2.2H3.7A1.2 1.2 0 0 1 3 15l9-6"/></svg>';
+  var state={products:PRODUCTS,cat:'Hammasi',q:'',cart:loadCart(),detail:null,sheet:null,lastFocus:null};
+
+  function loadCart(){
+    try{var v=JSON.parse(localStorage.getItem(CART_KEY)||'[]');return Array.isArray(v)?v.filter(function(x){return x&&x.id&&x.qty>0}):[]}catch(e){return []}
+  }
+  function saveCart(){try{localStorage.setItem(CART_KEY,JSON.stringify(state.cart))}catch(e){}}
+  function byId(id){for(var i=0;i<state.products.length;i++)if(state.products[i].id===id)return state.products[i];return null}
+  function hue(s){var h=0;s=String(s);for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
+  function media(p){
+    return '<div class="ph" style="--h:'+hue(p.name)+'">'+(p.image?'<img src="'+esc(p.image)+'" alt="'+esc(p.name)+'" loading="lazy">':ICON)+'</div>';
+  }
+  function discount(p){return p.oldPrice>p.price?Math.round((1-p.price/p.oldPrice)*100):0}
+
+  function lineOf(id,size){for(var i=0;i<state.cart.length;i++){var l=state.cart[i];if(l.id===id&&l.size===(size||''))return l}return null}
+  function qtyOf(id,size){var l=lineOf(id,size);return l?l.qty:0}
+  function change(id,size,d){
+    size=size||'';var l=lineOf(id,size);
+    if(!l){if(d<=0)return;l={id:id,size:size,qty:0};state.cart.push(l)}
+    l.qty+=d;
+    if(l.qty<=0)state.cart=state.cart.filter(function(x){return x!==l});
+    saveCart();renderAll();
+  }
+  function cartRows(){
+    var rows=[];
+    state.cart.forEach(function(l){var p=byId(l.id);if(p)rows.push({p:p,l:l})});
+    return rows;
+  }
+
+  function renderChips(){
+    var present={};state.products.forEach(function(p){present[p.category]=true});
+    var list=['Hammasi'].concat(CATS.filter(function(c){return present[c]}));
+    if(list.indexOf(state.cat)<0)state.cat='Hammasi';
+    $('#chips').innerHTML=list.map(function(c){return '<button class="chip" type="button" data-act="cat" data-cat="'+esc(c)+'" aria-pressed="'+(c===state.cat)+'">'+esc(c)+'</button>'}).join('');
+  }
+  function visible(){
+    var q=state.q.trim().toLowerCase();
+    return state.products.filter(function(p){
+      return (state.cat==='Hammasi'||p.category===state.cat)&&(!q||String(p.name).toLowerCase().indexOf(q)>=0);
+    });
+  }
+  function cardHtml(p){
+    var d=discount(p),hasSizes=p.sizes&&p.sizes.length,q=hasSizes?0:qtyOf(p.id,'');
+    var act=q>0
+      ? '<div class="step"><button type="button" data-act="dec" data-id="'+esc(p.id)+'" data-size="" aria-label="Kamaytirish">−</button><span>'+q+'</span><button type="button" data-act="inc" data-id="'+esc(p.id)+'" data-size="" aria-label="Ko\'paytirish">+</button></div>'
+      : '<button class="add" type="button" data-act="quick" data-id="'+esc(p.id)+'">Savatga</button>';
+    return '<article class="card"><button class="hit" type="button" data-act="open" data-id="'+esc(p.id)+'" aria-label="'+esc(p.name)+'">'+media(p)+(d?'<span class="badge">−'+d+'%</span>':'')+'</button>'+
+      '<div class="cbody"><div class="prices"><span class="price">'+money(p.price)+'</span>'+(d?'<s class="old">'+money(p.oldPrice)+'</s>':'')+'</div>'+
+      '<div class="pname">'+esc(p.name)+'</div>'+act+'</div></article>';
+  }
+  function renderGrid(){
+    var g=$('#grid'),list=visible();
+    $('#count').textContent=state.products.length?list.length+' ta mahsulot':'';
+    $('#listTitle').textContent=state.cat==='Hammasi'?'Barcha mahsulotlar':state.cat;
+    if(!list.length){g.innerHTML='<div class="note"><strong>Hech narsa topilmadi</strong>Boshqa so\'z bilan qidirib ko\'ring.</div>';return}
+    g.innerHTML=list.map(cardHtml).join('');
+  }
+  function renderBadge(){
+    var n=cartRows().reduce(function(a,r){return a+r.l.qty},0),b=$('#cartCount');
+    b.textContent=n;b.hidden=n===0;
+  }
+  function renderCart(){
+    var rows=cartRows(),box=$('#c-lines');
+    if(!rows.length){
+      box.innerHTML='<div class="note"><strong>Savat bo\'sh</strong>Yoqqan kiyimlarni savatga qo\'shing.</div><button class="btn primary wide" type="button" data-act="close">Xaridni davom ettirish</button>';
+      $('#c-foot').hidden=true;return;
+    }
+    var total=0;
+    box.innerHTML=rows.map(function(r){
+      var p=r.p,l=r.l,s=p.price*l.qty;total+=s;
+      return '<div class="line"><div>'+media(p)+'</div><div class="info"><div class="nm">'+esc(p.name)+'</div>'+
+        '<div class="muted">'+(l.size?'O\'lcham: '+esc(l.size)+' · ':'')+money(p.price)+'</div>'+
+        '<div class="ctl"><div class="step"><button type="button" data-act="dec" data-id="'+esc(l.id)+'" data-size="'+esc(l.size)+'" aria-label="Kamaytirish">−</button><span>'+l.qty+'</span><button type="button" data-act="inc" data-id="'+esc(l.id)+'" data-size="'+esc(l.size)+'" aria-label="Ko\'paytirish">+</button></div><span class="sum">'+money(s)+'</span></div>'+
+        '<button class="rm" type="button" data-act="rm" data-id="'+esc(l.id)+'" data-size="'+esc(l.size)+'">Olib tashlash</button></div></div>';
+    }).join('');
+    $('#c-total').textContent=money(total);
+    $('#c-foot').hidden=false;
+  }
+  function renderDetail(){
+    var st=state.detail,p=st&&byId(st.id);
+    if(!p){closeSheet();return}
+    var d=discount(p),sizes=p.sizes||[];
+    var need=sizes.length&&!st.size;
+    $('#d-body').innerHTML=
+      '<div class="dimg">'+media(p)+'</div>'+
+      '<div class="dprice"><span class="price">'+money(p.price)+'</span>'+(d?'<s class="old">'+money(p.oldPrice)+'</s><span class="badge" style="position:static">−'+d+'%</span>':'')+'</div>'+
+      '<h2 id="d-title" style="font-family:var(--font-body);font-size:18px;font-weight:600;margin-right:0">'+esc(p.name)+'</h2>'+
+      '<p class="muted">'+esc(p.category||'')+'</p>'+
+      (sizes.length?'<div class="muted" style="margin-top:14px">O\'lcham</div><div class="sizes" role="group" aria-label="O\'lcham">'+sizes.map(function(s){return '<button class="sz" type="button" data-act="size" data-size="'+esc(s)+'" aria-pressed="'+(s===st.size)+'">'+esc(s)+'</button>'}).join('')+'</div>':'<div style="height:14px"></div>')+
+      '<button class="btn primary wide" type="button" data-act="add"'+(need?' disabled':'')+'>'+(need?'O\'lchamni tanlang':'Savatga qo\'shish')+'</button>';
+  }
+  function renderAll(){
+    renderChips();renderGrid();renderBadge();
+    if(state.sheet==='cart')renderCart();
+  }
+
+  function openSheet(name){
+    if(state.sheet)hideSheet();
+    state.lastFocus=document.activeElement;state.sheet=name;
+    var s=$('#s-'+name);s.hidden=false;document.documentElement.style.overflow='hidden';
+    var x=s.querySelector('.x');if(x)x.focus();
+  }
+  function hideSheet(){
+    if(!state.sheet)return;
+    $('#s-'+state.sheet).hidden=true;state.sheet=null;document.documentElement.style.overflow='';
+  }
+  function closeSheet(){
+    var prev=state.lastFocus;hideSheet();state.detail=null;
+    if(prev&&prev.focus&&document.contains(prev))try{prev.focus()}catch(e){}
+  }
+  var toastTimer;
+  function toast(msg){
+    var t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){t.hidden=true},2600);
+  }
+
+  function orderText(){
+    var rows=cartRows(),total=0;
+    var lines=rows.map(function(r,i){var s=r.p.price*r.l.qty;total+=s;return (i+1)+'. '+r.p.name+(r.l.size?' ('+r.l.size+')':'')+' × '+r.l.qty+' = '+money(s)});
+    var nm=$('#c-name').value.trim(),ph=$('#c-phone').value.trim();
+    return "Buyurtma — FARHOD GLOBAL\n"+lines.join('\n')+'\nJami: '+money(total)+(nm?'\nIsm: '+nm:'')+(ph?'\nTelefon: '+ph:'');
+  }
+  function copyOrder(){
+    var text=orderText(),ta=$('#c-text');
+    ta.value=text;
+    function fallback(){$('#c-textwrap').hidden=false;ta.focus();ta.select();toast('Matnni belgilab nusxalang')}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){toast('Nusxalandi. Do\'konga yuboring')},fallback);
+    }else fallback();
+  }
+
+  document.addEventListener('click',function(e){
+    if(e.target.classList&&e.target.classList.contains('scrim')){closeSheet();return}
+    var el=e.target.closest('[data-act]');if(!el)return;
+    var act=el.dataset.act,id=el.dataset.id,size=el.dataset.size;
+    if(act==='cat'){state.cat=el.dataset.cat;renderChips();renderGrid()}
+    else if(act==='cart'){renderCart();openSheet('cart')}
+    else if(act==='close')closeSheet();
+    else if(act==='open'){state.detail={id:id,size:''};renderDetail();openSheet('detail')}
+    else if(act==='quick'){
+      var p=byId(id);if(!p)return;
+      if(p.sizes&&p.sizes.length){state.detail={id:id,size:''};renderDetail();openSheet('detail')}
+      else{change(id,'',1);toast('Savatga qo\'shildi')}
+    }
+    else if(act==='inc')change(id,size,1);
+    else if(act==='dec')change(id,size,-1);
+    else if(act==='rm')change(id,size,-qtyOf(id,size));
+    else if(act==='size'){state.detail.size=size;renderDetail()}
+    else if(act==='add'){var d=state.detail;if(d){change(d.id,d.size,1);closeSheet();toast('Savatga qo\'shildi')}}
+    else if(act==='copy')copyOrder();
+    else if(act==='clear'){state.cart=[];saveCart();renderAll()}
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&state.sheet)closeSheet()});
+  $('#q').addEventListener('input',function(e){state.q=e.target.value;renderGrid()});
+  renderAll();
+})();
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
+</body>
+</html>
