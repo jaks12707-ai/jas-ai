@@ -1,0 +1,11 @@
+
+{
+  "name": "JAS AI",
+  "short_name": "JAS AI",
+  "description": "My personal AI assistant",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#101020",
+  "theme_color": "#7138C8",
+  "orientation": "portrait"
+}
